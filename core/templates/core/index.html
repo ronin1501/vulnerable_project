@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Message Board</title>
+</head>
+<body>
+    <h1>Messages</h1>
+    <form method="GET">
+        <input type="text" name="q" value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+    <hr>
+    <ul>
+    {% for msg in messages %}
+        <li>
+            <!-- FLAW 3: Cross-Site Scripting (XSS) -->
+            <!-- Using the 'safe' filter tells Django not to escape the HTML, allowing script execution -->
+            {{ msg.text|safe }}
+            
+            <!-- FIX 3: Remove the 'safe' filter to let Django escape output automatically -->
+            <!-- {{ msg.text }} -->
+            
+            <a href="/message/{{ msg.id }}/">View</a>
+            <form action="/message/{{ msg.id }}/delete/" method="POST" style="display:inline;">
+                <!-- Note: FLAW 5 is that this form works even without a CSRF token because of @csrf_exempt in views.py -->
+                <!-- FIX 5 involves adding the token here and removing the decorator -->
+                <!-- {% csrf_token %} -->
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+    {% endfor %}
+    </ul>
+</body>
+</html>

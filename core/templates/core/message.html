@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Message Details</title>
+</head>
+<body>
+    <h1>Message from {{ message.owner.username }}</h1>
+    <p>Private: {{ message.is_private }}</p>
+    <p>Text: {{ message.text }}</p>
+    <br>
+    <a href="/">Back</a>
+</body>
+</html>

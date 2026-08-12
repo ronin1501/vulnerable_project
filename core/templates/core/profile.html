@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Profile</title>
+</head>
+<body>
+    <h1>Profile for {{ request.user.username }}</h1>
+    <form method="POST">
+        <!-- FLAW 5: Missing CSRF Token. The view could be @csrf_exempt making it vulnerable -->
+        <!-- FIX 5: Ensure @csrf_exempt is removed in views and uncomment the token below -->
+        <!-- {% csrf_token %} -->
+        <label>Secret PIN (Stored in Plaintext!):</label>
+        <input type="text" name="pin" value="{{ profile.secret_pin }}">
+        <button type="submit">Update</button>
+    </form>
+    <br>
+    <a href="/">Back to Messages</a>
+</body>
+</html>
