@@ -22,3 +22,6 @@ venv.bak/
 # IDEs
 .vscode/
 .idea/
+
+# Documents
+essay.md
