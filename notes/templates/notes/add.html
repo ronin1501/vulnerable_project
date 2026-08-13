@@ -1,0 +1,17 @@
+{% extends 'notes/base.html' %}
+
+{% block content %}
+    <h2>Add a Note</h2>
+    
+    <form method="post" action="{% url 'add_note' %}">
+        <!-- УЯЗВИМОСТЬ 4: CSRF -->
+        <!-- Отсутствует тег csrf_token -->
+        
+        <!-- ИСПРАВЛЕНИЕ (закомментировано): -->
+        <!-- {% csrf_token %} -->
+        
+        <textarea name="content" rows="5" cols="40" placeholder="Write your note here..."></textarea>
+        <br>
+        <button type="submit">Save</button>
+    </form>
+{% endblock %}
